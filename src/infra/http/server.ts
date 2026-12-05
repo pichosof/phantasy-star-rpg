@@ -15,6 +15,7 @@ import { clientAuthPlugin } from './plugins/client-auth';
 import { errorHandlerPlugin } from './plugins/error-handler';
 import swaggerPlugin from './plugins/swagger';
 import visibilityFilterPlugin from './plugins/visibility-filter';
+import { battleMapsRoutes } from './routes/battle-maps.routes';
 import { characterSheetsRoutes } from './routes/character-sheets.routes';
 import { cityWorldRoutes } from './routes/city-world.routes';
 import { cityRoutes } from './routes/city.routes';
@@ -257,6 +258,7 @@ export async function buildServer() {
   await app.register(loreCityRoutes);
   await app.register(gmNotesRoutes);
   await app.register(encountersRoutes);
+  await app.register(battleMapsRoutes);
   await app.register(linksRoutes);
   await app.register(portraitRoutes);
   await app.register(progressRoutes);

@@ -1,4 +1,5 @@
 import { entityEvents } from '../core/events/entity-events';
+import { BattleMaps } from '../core/use-cases/battle-maps/battle-maps';
 import { CreateMonster } from '../core/use-cases/bestiary/create-monster';
 import { DeleteMonster } from '../core/use-cases/bestiary/delete-monster';
 import { ListMonsters } from '../core/use-cases/bestiary/list-monsters';
@@ -123,6 +124,8 @@ import { UpdateWorld } from '../core/use-cases/world/update-world';
 import { UpdateWorldImage } from '../core/use-cases/world/update-world-image';
 import { AnthropicDiarySummarizer } from '../infra/ai/anthropic-diary-summarizer';
 import { FotorPortraitGenerator } from '../infra/ai/fotor-portrait-generator';
+import { DiscordBattleMapPublisher } from '../infra/discord/battle-map-publisher';
+import { BattleMapDrizzleRepository } from '../infra/repositories/battle-map.drizzle.repository';
 import { CharacterSheetDrizzleRepository } from '../infra/repositories/character-sheet.drizzle.repository';
 import { CityDrizzleRepository } from '../infra/repositories/city.drizzle.repository';
 import { DiscordLinkDrizzleRepository } from '../infra/repositories/discord-link.drizzle.repository';
@@ -254,6 +257,7 @@ export type Registry = {
   setWorldVisibility: SetVisibility;
 
   // GM Notes
+  battleMaps: BattleMaps;
   encounterRepo: EncounterDrizzleRepository;
   createEncounter: CreateEncounter;
   listEncounters: ListEncounters;
@@ -452,6 +456,8 @@ class Container {
     setWorldVisibility: (c) => new SetVisibility(c.resolve('worldRepo'), reveal('world')),
 
     // GM Notes
+    battleMaps: () =>
+      new BattleMaps(new BattleMapDrizzleRepository(), new DiscordBattleMapPublisher()),
     encounterRepo: () => new EncounterDrizzleRepository(),
     createEncounter: (c) => new CreateEncounter(c.resolve('encounterRepo')),
     listEncounters: (c) => new ListEncounters(c.resolve('encounterRepo')),

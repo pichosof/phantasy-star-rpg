@@ -17,6 +17,7 @@ import {
 } from 'discord.js';
 
 import { entityEvents } from '../../core/events/entity-events.js';
+import { BattleMapError } from '../../core/use-cases/battle-maps/battle-maps.js';
 import type { SaveKey } from '../../core/use-cases/character-sheets/starfinder.js';
 import type { OracleOdds } from '../../core/use-cases/dice/oracle.js';
 import { currentCombatant } from '../../core/use-cases/encounters/combat-engine.js';
@@ -304,6 +305,21 @@ export class DiscordBot {
         return i.reply(toDiscord(await sessionReply(i.options.getInteger('number'))));
       case 'timeline':
         return i.reply(toDiscord(await timelineReply(i.options.getInteger('count') ?? 5)));
+      case 'battlemap': {
+        if (!gm) return i.reply(toDiscord(errorReply('Only the GM can link a battle map.')));
+        if (!i.inGuild() || !i.channel?.isSendable())
+          return i.reply(toDiscord(errorReply('Use this command in a sendable server channel.')));
+        try {
+          await container.resolve('battleMaps').bind(i.options.getInteger('id', true), i.channelId);
+          return i.reply({
+            content: 'Battle map linked here. Use **Enviar** in the editor to publish the image.',
+            flags: MessageFlags.Ephemeral,
+          });
+        } catch (e) {
+          if (e instanceof BattleMapError) return i.reply(toDiscord(errorReply(e.message)));
+          throw e;
+        }
+      }
       case 'combat': {
         const reply = await combatReply();
         await i.reply(toDiscord(reply));

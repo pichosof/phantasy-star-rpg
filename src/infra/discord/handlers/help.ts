@@ -169,6 +169,11 @@ export const HELP_TOPICS: Topic[] = [
           'counting down). If the tracker is open on the site, it will ask which version to keep.',
       },
       {
+        usage: '/battlemap id:',
+        covers: ['battlemap'],
+        text: 'Link a saved Battle Maps board to this channel. Use Enviar in the editor to post or replace its image.',
+      },
+      {
         usage: '/say npc: text:',
         covers: ['say'],
         text: 'The NPC speaks in this channel with their name and portrait (needs Manage Webhooks).',

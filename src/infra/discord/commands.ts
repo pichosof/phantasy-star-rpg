@@ -99,6 +99,16 @@ export const COMMANDS = [
     ),
 
   new SlashCommandBuilder()
+    .setName('battlemap')
+    .setDescription('GM: link a battle map to this channel')
+    .addIntegerOption((o) =>
+      o
+        .setName('id')
+        .setDescription('Map ID shown in the GM editor')
+        .setMinValue(1)
+        .setRequired(true),
+    ),
+  new SlashCommandBuilder()
     .setName('combat')
     .setDescription('Post the live initiative board of the current combat'),
 

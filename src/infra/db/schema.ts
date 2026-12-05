@@ -454,6 +454,16 @@ export const imageFocus = sqliteTable('image_focus', {
 
 /** Combat tracker: one row per encounter; the live state is a JSON blob saved by the GM client. */
 export const encounterStatuses = ['active', 'ended'] as const;
+export const battleMaps = sqliteTable('battle_maps', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  name: text('name').notNull(),
+  state: text('state', { mode: 'json' }).notNull(),
+  version: integer('version').notNull().default(1),
+  channelId: text('channel_id'),
+  messageId: text('message_id'),
+  publishedVersion: integer('published_version'),
+});
+
 export const encounters = sqliteTable('encounters', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
