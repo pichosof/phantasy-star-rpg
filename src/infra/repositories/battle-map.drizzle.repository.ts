@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull } from 'drizzle-orm';
+import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 
 import {
   type BattleMap,
@@ -30,6 +30,15 @@ export class BattleMapDrizzleRepository implements BattleMapsRepository {
 
   async get(id: number) {
     const row = db.select().from(table).where(eq(table.id, id)).get();
+    return row && hydrate(row);
+  }
+
+  async getShared(key: string) {
+    const row = db
+      .select()
+      .from(table)
+      .where(eq(sql`json_extract(${table.state}, '$.shareKey')`, key))
+      .get();
     return row && hydrate(row);
   }
 

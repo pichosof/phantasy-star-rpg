@@ -30,6 +30,7 @@ import {
   UnlinkDiscordUser,
 } from '../core/use-cases/discord-links/discord-links';
 import { ApplyEncounterAction } from '../core/use-cases/encounters/encounter-actions';
+import { encounterStateSchema } from '../core/use-cases/encounters/encounter-state';
 import {
   CreateEncounter,
   DeleteEncounter,
@@ -456,8 +457,26 @@ class Container {
     setWorldVisibility: (c) => new SetVisibility(c.resolve('worldRepo'), reveal('world')),
 
     // GM Notes
-    battleMaps: () =>
-      new BattleMaps(new BattleMapDrizzleRepository(), new DiscordBattleMapPublisher()),
+    battleMaps: (c) =>
+      new BattleMaps(
+        new BattleMapDrizzleRepository(),
+        new DiscordBattleMapPublisher(),
+        async (id) => {
+          const encounter = await c.resolve('encounterRepo').findById(id);
+          if (!encounter) return undefined;
+          const state = encounterStateSchema.parse(encounter.props.state);
+          return {
+            version: encounter.props.version,
+            activeId:
+              state.round > 0 && encounter.props.status === 'active'
+                ? state.combatants[state.turn]?.id
+                : undefined,
+            defeatedIds: state.combatants
+              .filter((combatant) => combatant.defeated)
+              .map((combatant) => combatant.id),
+          };
+        },
+      ),
     encounterRepo: () => new EncounterDrizzleRepository(),
     createEncounter: (c) => new CreateEncounter(c.resolve('encounterRepo')),
     listEncounters: (c) => new ListEncounters(c.resolve('encounterRepo')),

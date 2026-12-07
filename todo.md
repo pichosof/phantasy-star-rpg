@@ -153,6 +153,19 @@ SEED_FILE=<path to items.seed.json> API_URL=https://<api host> ORIGIN=https://rp
 
 Run `DRY_RUN=1 npm run items:seed` first to see the batches. Re-running updates items by code, so it overwrites edits the GM made to seeded items.
 
+## 5. Battle Maps
+
+- [x] Bestiary tokens with distinct instances, adjustable footprints and explicit reveal.
+- [x] Fog of war by square and a player PNG preview. Discord still changes only on **Enviar**.
+- [x] Grid tools for walls, doors, areas, labels, ruler, pan and zoom.
+- [x] Link tokens to Combat Tracker with active-turn and defeated indicators.
+- [x] Import missing combatants from any saved encounter with distinct tokens.
+- [x] Place, name and duplicate generic tokens independently of players and Bestiary entries.
+- [x] Live read-only player view on the site through a revocable link, using the same fog as Discord.
+- [x] Calibrated background image and line, cone and burst templates.
+- [x] Separate procedural generator with seeded previews and editable terrain. See the [Battle Map procedural plan](docs/battle-map-procedural.md).
+- [ ] Combine terrain presets, add terrain to existing maps, pin locations and regenerate selected regions.
+
 ## Backlog / housekeeping (offered, not yet approved)
 
 - [ ] Delete the 5 orphan player-sheet PDFs in the Blob (3 are truncated at exactly 30 MiB). **Ask before deleting.**

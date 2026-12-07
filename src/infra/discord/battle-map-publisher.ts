@@ -2,6 +2,7 @@ import { DiscordAPIError, REST, RESTJSONErrorCodes, Routes, type APIMessage } fr
 
 import {
   type BattleMap,
+  type BattleMapCombat,
   BattleMapError,
   type BattleMapPublisher,
 } from '../../core/use-cases/battle-maps/battle-maps.js';
@@ -17,10 +18,10 @@ export class DiscordBattleMapPublisher implements BattleMapPublisher {
     ? new REST({ version: '10' }).setToken(env.DISCORD.token)
     : null;
 
-  async publish(map: BattleMap, channelId: string): Promise<string> {
+  async publish(map: BattleMap, channelId: string, combat?: BattleMapCombat): Promise<string> {
     if (!this.rest) throw new BattleMapError(422, 'Discord is disabled on this server.');
     const filename = 'battle-map.png';
-    const files = [{ name: filename, data: await battleMapImage(map.state) }];
+    const files = [{ name: filename, data: await battleMapImage(map.state, combat) }];
     const body = {
       allowed_mentions: { parse: [] },
       embeds: [

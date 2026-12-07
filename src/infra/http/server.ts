@@ -124,8 +124,7 @@ export async function buildServer() {
       'x-doc-category',
     ],
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-    // Expose Retry-After so the frontend can read it on 429 responses.
-    exposedHeaders: ['Retry-After'],
+    exposedHeaders: ['Retry-After', 'X-Map-Revision'],
   });
 
   // ── Global rate limiter ──────────────────────────────────────────────────────
